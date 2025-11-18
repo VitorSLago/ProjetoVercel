@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfólio - Vitor Lago</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --roxo: #6a0dad;
+            --roxo-escuro: #4b0082;
+            --bg: #121212;
+            --bg-sec: #1e1e1e;
+            --text: #f0f0f0;
+            --muted: #b0b0b0;
+            --borda: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #000;
+            padding: 1rem;
+            border-bottom: 2px solid var(--roxo);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color .2s;
+        }
+
+        nav a:hover {
+            color: var(--roxo);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        #home {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        #home h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #home p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .call-to-action {
+            background: var(--roxo);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all .2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .call-to-action:hover {
+            transform: translateY(-2px);
+            background: var(--roxo-escuro);
+        }
+
+        #sobre {
+            display: flex;
+            gap: 2rem;
+            background: var(--bg-sec);
+            align-items: center;
+        }
+
+        #sobre .conteudo {
+            flex: 1;
+        }
+
+        #sobre h3 {
+            color: var(--roxo);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #sobre p {
+            color: var(--muted);
+        }
+
+        #sobre img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--roxo);
+        }
+
+        #projetos h2 {
+            color: var(--roxo);
+            margin-bottom: 1rem;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .projeto-link {
+            background: var(--bg-sec);
+            border-radius: 8px;
+            border: 1px solid var(--borda);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .projeto-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(106, 13, 173, 0.2);
+        }
+
+        .projeto-link img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .projeto-link h4 {
+            padding: 1rem;
+            color: var(--roxo);
+        }
+
+        #curriculo-btn {
+            background: var(--bg-sec);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #curriculo-btn h2 {
+            color: var(--roxo);
+            margin-bottom: 1rem;
+        }
+
+        #curriculo-btn p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        #contato {
+            background: #000;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer {
+            text-align: center;
+            color: #aaa;
+            padding: 2rem;
+        }
+
+        #projetos-areas-container {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            padding: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .area-conteudo {
+            display: none;
+            background: var(--bg-sec);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--roxo);
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .area-conteudo img {
+            width: 100%;
+            margin-top: 1rem;
+            border-radius: 6px;
+        }
+
+        #btn-fechar-projetos {
+            position: fixed;
+            right: 2rem;
+            top: 2rem;
+            background: var(--roxo);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            #sobre {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #sobre img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h1>Olá, eu sou o Vitor!</h1>
+            <p>Desenvolvedor e designer em formação — unindo criatividade e tecnologia.</p>
+            <a href="#projetos" class="call-to-action">Ver meus projetos</a>
+        </section>
+
+        <section id="sobre">
+            <div class="conteudo">
+                <h3>Sobre Mim</h3>
+                <p>Sou estudante do SENAC na área de Tecnologia da Informação, com habilidades em desenvolvimento front-end (HTML, CSS, JavaScript) e modelagem 3D. Meu objetivo é criar soluções digitais que unam usabilidade e design inovador.</p>
+            </div>
+            <img src="imagens/fotominha.jpg" alt="Foto de Vitor Lago">
+        </section>
+
+        <section id="projetos">
+            <h2>Meus Projetos</h2>
+            <p style="color:var(--muted)">Clique em uma área para ver trabalhos relacionados.</p>
+            <div class="galeria">
+                <div class="projeto-link" data-area="linguagens">
+                    <img src="imagens/linguagens.jpg" alt="Linguagens">
+                    <h4>Linguagens</h4>
+                </div>
+                <div class="projeto-link" data-area="ch">
+                    <img src="imagens/humanas.png" alt="Ciências Humanas">
+                    <h4>Ciências Humanas</h4>
+                </div>
+                <div class="projeto-link" data-area="cn">
+                    <img src="imagens/natureza.png" alt="Ciências da Natureza">
+                    <h4>Ciências da Natureza</h4>
+                </div>
+                <div class="projeto-link" data-area="matematica">
+                    <img src="imagens/matematica.png" alt="Matemática">
+                    <h4>Matemática</h4>
+                </div>
+                <div class="projeto-link" data-area="ftp">
+                    <img src="imagens/teachai.png" alt="Formação Técnica">
+                    <h4>Formação Técnica</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="curriculo-btn">
+            <h2>Currículo Completo</h2>
+            <p style="color:var(--muted)">Acesse meu currículo interativo com todas as informações profissionais, experiências e habilidades detalhadas.</p>
+            <a href="curriculo.html" class="call-to-action">Abrir Currículo Interativo</a>
+        </section>
+
+        <section id="contato">
+            <h2>Entre em Contato</h2>
+            <a href="mailto:vitor.santanna.lago@gmail.com" class="call-to-action">Enviar E-mail</a>
+        </section>
+
+        <footer>© 2025 - Portfólio de Vitor Lago</footer>
+    </main>
+
+    <!-- OS PROJETOS -->
+    <div id="projetos-areas-container">
+        <button id="btn-fechar-projetos">Fechar</button>
+
+        <div id="area-linguagens" class="area-conteudo" data-area="linguagens">
+            <h1>Linguagens</h1>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                Participei da produção da revista LE REVIST 4 como designer e escritor, colaborando na criação visual e textual. 
+                Contribuí em diferentes áreas: análise de música e arte, discussão sobre polarização política, textos pessoais em inglês, pesquisa sobre suplementos proteicos e elaboração de infográficos históricos. 
+                O projeto me permitiu desenvolver trabalho em equipe, escrita bilíngue, pesquisa crítica e criatividade em design, além de transformar experiências pessoais em conhecimento compartilhado.
+            </p>
+            <embed src="pdf/LE_REVIST_4.pdf#toolbar=0&navpanes=0" 
+                   type="application/pdf" 
+                   width="100%" 
+                   height="500px"
+                   style="border: 1px solid var(--borda); border-radius: 4px;">
+        </div>
+
+        <div id="area-ch" class="area-conteudo" data-area="ch">
+            <h1>Ciências Humanas</h1>
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--roxo); margin-bottom: 1rem;">Simulação da ONU</h3>
+                <p style="color: var(--muted); line-height: 1.6; margin-bottom: 1rem;">
+                    Representamos os Estados Unidos no Comitê de Direitos Humanos da ONU, 
+                    debatendo a crise humanitária na Faixa de Gaza. O trabalho envolveu a 
+                    elaboração de um posicionamento diplomático oficial com propostas para 
+                    cessar-fogo, corredores humanitários e proteção de civis.
+                </p>
+            </div>
+            <embed src="pdf/DPO_EUA_FINAL.pdf#toolbar=0&navpanes=0" 
+                   type="application/pdf" 
+                   width="100%" 
+                   height="500px"
+                   style="border: 1px solid var(--borda); border-radius: 4px;">
+        </div>
+
+        <div id="area-cn" class="area-conteudo" data-area="cn">
+            <h1>Ciências da Natureza</h1>
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--roxo); margin-bottom: 1rem;">Pesquisa: Cada Gesto Conta - Juntos pelo Meio Ambiente!</h3>
+                <p style="color: var(--muted); line-height: 1.6; margin-bottom: 1rem;">
+                    A partir do formulário "Cada gesto conta: Juntos pelo meio ambiente!", foi realizada uma pesquisa 
+                    com mais de mil participantes do Senac Nações Unidas para entender os hábitos de descarte de lixo 
+                    e o nível de consciência sobre reciclagem entre os estudantes.
+                    As perguntas abordaram questões como separação do lixo orgânico e reciclável, frequência da coleta 
+                    seletiva, quantidade de resíduos produzidos diariamente, limpeza das embalagens antes do descarte 
+                    e conhecimento sobre o destino final do lixo reciclável.
+                    A análise dos dados revelou resultados preocupantes: mais de 50% dos participantes não fazem o 
+                    descarte correto dos materiais recicláveis, seja por falta de informação, ausência de coleta 
+                    seletiva, desatenção ou desconhecimento sobre a importância da limpeza adequada das embalagens.
+                </p>
+            </div>
+            <embed src="pdf/CIENCIAS_NATUREZA.pdf#toolbar=0&navpanes=0" 
+                   type="application/pdf" 
+                   width="100%" 
+                   height="500px"
+                   style="border: 1px solid var(--borda); border-radius: 4px;">
+        </div>
+
+        <div id="area-matematica" class="area-conteudo" data-area="matematica">
+            <h1>Matemática</h1>
+            <p style="color:var(--muted)">Os alunos exploraram o campus com um olhar geométrico, fotografando elementos do cotidiano que representam conceitos de geometria como retas, polígonos, circunferências, luz e sombra, e transformações no plano. Cada imagem foi acompanhada de uma descrição explicando o conceito observado, e tudo foi compartilhado em um mural digital no Padlet. A atividade conectou teoria e prática, mostrando como a matemática está presente no nosso dia a dia.</p>
+            <img src="imagens/projeto2.png" alt="Trabalho matemática">
+        </div>
+
+        <div id="area-ftp" class="area-conteudo" data-area="ftp">
+            <h1>Formação Técnica</h1>
+            <p style="color:var(--muted)">O projeto Teach AI é uma solução educacional desenvolvida por estudantes do SENAC para apoiar o ensino com tecnologia. 
+                Ele consiste em um chatbot inteligente que responde dúvidas escolares com base exclusiva no material didático da escola, garantindo segurança e alinhamento curricular. 
+                Utiliza a tecnologia RAG com Gemini 2.5, permitindo respostas precisas e contextualizadas. O sistema também gera relatórios para professores, identificando as principais dificuldades dos alunos. 
+                Todo o desenvolvimento foi feito com ferramentas gratuitas e open source, sem custos financeiros. O modelo de negócio é B2B, voltado para instituições de ensino privado. 
+                Já possui um protótipo funcional (MVP) com interface web e integração de PDFs. O projeto ainda aguarda testes em ambiente escolar real para validação pedagógica.</p>
+            <embed src="pdf/TEACH_AI.pdf#toolbar=0&navpanes=0" 
+                   type="application/pdf" 
+                   width="100%" 
+                   height="500px"
+                   style="border: 1px solid var(--borda); border-radius: 4px;">
+        </div>
+    </div>
+
+    <script>
+        // Modal projetos
+        const cards = document.querySelectorAll('.projeto-link');
+        const modal = document.getElementById('projetos-areas-container');
+        const areas = document.querySelectorAll('.area-conteudo');
+
+        function abrirModal(area) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            areas.forEach(a => a.style.display = 'none');
+            const areaSelecionada = document.getElementById('area-' + area);
+            if (areaSelecionada) {
+                areaSelecionada.style.display = 'block';
+            }
+        }
+
+        function fecharModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+            areas.forEach(a => a.style.display = 'none');
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => abrirModal(card.dataset.area));
+        });
+
+        document.getElementById('btn-fechar-projetos').addEventListener('click', fecharModal);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) fecharModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') fecharModal();
+        });
+    </script>
+</body>
+</html>

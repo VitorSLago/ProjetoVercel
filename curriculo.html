@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículo - Vitor Lago</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f0;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #6a0dad, #4b0082);
+      border-radius: 10px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .btn-voltar {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+    
+    .btn-voltar:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .subtitulo {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    .contato {
+      margin-top: 15px;
+      font-size: 1rem;
+    }
+    
+    section {
+      background: #1a1a2a;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #6a0dad;
+    }
+    
+    h2 {
+      color: #b47cff;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    
+    .item {
+      margin-bottom: 15px;
+    }
+    
+    .item h3 {
+      color: #e0e0e0;
+      margin-bottom: 5px;
+    }
+    
+    .item p {
+      color: #b0b0b0;
+    }
+    
+    ul {
+      padding-left: 20px;
+      color: #b0b0b0;
+    }
+    
+    li {
+      margin-bottom: 8px;
+    }
+    
+    .habilidades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .habilidade {
+      background: #6a0dad;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    button {
+      background: #6a0dad;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    
+    button:hover {
+      background: #5a00a0;
+    }
+    
+    .btn-imprimir {
+      display: block;
+      margin: 30px auto;
+      background: #4b0082;
+    }
+    
+    .detalhes {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(106, 13, 173, 0.1);
+      border-radius: 5px;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      margin-top: 40px;
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        padding: 10px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      section {
+        padding: 20px;
+      }
+      
+      .habilidades {
+        justify-content: center;
+      }
+      
+      .btn-voltar {
+        position: relative;
+        left: 0;
+        top: 0;
+        margin-bottom: 15px;
+      }
+    }
+    
+    /* Estilos para impressão */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      section {
+        background: white !important;
+        border: 1px solid #ddd;
+      }
+      
+      .detalhes {
+        display: block !important;
+        background: #f9f9f9 !important;
+      }
+      
+      button, .btn-voltar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="site.html" class="btn-voltar">← Voltar ao Portfólio</a>
+      <h1>Vitor Sant'Anna Lago</h1>
+      <p class="subtitulo">Desenvolvedor e Designer</p>
+      <p class="contato">vitor.santanna.lago@gmail.com</p>
+    </header>
+    
+    <section>
+      <h2>Objetivo</h2>
+      <p>Atuar nas áreas de tecnologia, design ou gestão de projetos aplicando criatividade e soluções inovadoras.</p>
+    </section>
+    
+    <section>
+      <h2>Formação</h2>
+      <div class="item">
+        <h3>Ensino Médio Técnico em Informática</h3>
+        <p>SENAC | Conclusão: 2025</p>
+      </div>
+    </section>
+    
+    <section>
+      <h2>Cursos Complementares</h2>
+      <ul>
+        <li>Adobe Verified – Design Digital</li>
+        <li>Autodesk Maya – Modelagem 3D</li>
+        <li>ZBrush – Escultura Digital</li>
+        <li>Cibersegurança – Fundação Bradesco</li>
+        <li>Python – Fundação Bradesco</li>
+      </ul>
+    </section>
+    
+    <section>
+      <h2>Experiência</h2>
+      <div class="item">
+        <h3>Assistente Administrativo</h3>
+        <p>Escola Tia Deia</p>
+        <button onclick="mostrarDetalhes()">Ver Detalhes</button>
+        <div class="detalhes" id="detalhes">
+          <ul>
+            <li>Gestão administrativa e documentação</li>
+            <li>Atendimento ao público</li>
+            <li>Suporte pedagógico</li>
+            <li>Controle de materiais</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <section>
+      <h2>Habilidades</h2>
+      <div class="habilidades">
+        <span class="habilidade">HTML</span>
+        <span class="habilidade">CSS</span>
+        <span class="habilidade">JavaScript</span>
+        <span class="habilidade">Design</span>
+        <span class="habilidade">Modelagem 3D</span>
+        <span class="habilidade">Python</span>
+      </div>
+    </section>
+    
+    <section>
+      <h2>Idiomas</h2>
+      <ul>
+        <li>Inglês - Intermediário</li>
+        <li>Espanhol - Intermediário</li>
+      </ul>
+    </section>
+    
+    <button class="btn-imprimir" onclick="window.print()">Imprimir / Salvar PDF</button>
+    
+    <footer>
+      <p>© 2025 - Currículo Interativo</p>
+    </footer>
+  </div>
+
+  <script>
+    function mostrarDetalhes() {
+      const detalhes = document.getElementById('detalhes');
+      const botao = event.target;
+      
+      if (detalhes.style.display === 'none' || detalhes.style.display === '') {
+        detalhes.style.display = 'block';
+        botao.textContent = 'Ocultar Detalhes';
+      } else {
+        detalhes.style.display = 'none';
+        botao.textContent = 'Ver Detalhes';
+      }
+    }
+    
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('detalhes').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
